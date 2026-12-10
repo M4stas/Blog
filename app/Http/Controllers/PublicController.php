@@ -12,6 +12,11 @@ class PublicController extends Controller
         return view('welcome', ['posts' => Post::latest()->paginate(20)]);
     }
 
+    public function show(Post $post): View
+    {
+        return view('posts.show', compact('post'));
+    }
+
     public function buttons(): View
     {
         return view('buttons');
